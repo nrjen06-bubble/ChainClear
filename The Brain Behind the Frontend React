@@ -1,1 +1,32 @@
+Stage 1: Intermediary Detection (The Noise Filter)
+File: ws_pca_for_666_colab.py
 
+What it does: It acts as a "sieve." In RWA trading, most volume comes from exchanges and bridges. This file finds those infrastructure addresses so they don't skew the retailer analysis.
+
+Key Tech: Weak Supervision + Weighted PCA. It creates an "intermediary score" by looking at graph features like flow conservation (money in vs. money out) and PageRank.
+
+Stage 2: Function Recognition (The AI Brain)
+File: ws_pca_function_gnn_666_colab_v3.py
+
+What it does: It doesn't just say an address is an "intermediary"; it tells you what it is (e.g., a Settlement Hub, a Custody provider, or a Bridge).
+
+Key Tech: GraphSAGE GNN (Graph Neural Network). This deep learning model looks at the "connections of connections" to classify wallet roles with high confidence.
+
+Stage 3: Retail AML & Risk Tiering (The Compliance Guard)
+File: ws_pca_retail_aml_666_colab_v1_fix.py
+
+What it does: Once the intermediaries are removed, this script analyzes the remaining "Retailer Residual." It looks for "Wash Trading" or "Structuring" (breaking large amounts into small ones).
+
+Key Tech: XGBoost Risk Ranking. It places retailers into four tiers: Critical, High, Medium, and Low Risk.
+
+Support & Validation Modules
+These files prove your system is accurate and reliable for regulators:
+
+ws_pca_function_gnn_visualize_666_colab_v3.py (The Visualizer): Converts the complex math into interactive network maps and charts. This is your "Dashboard" engine that makes the data human-readable.
+
+ws_pca_dualtrack_evaluate_666_colab_v1.py (The Evaluator): A testing module that checks the accuracy of both the Role Recognition and the AML Scoring. It ensures the model isn't making mistakes.
+
+aml_deleaked_model_check_666_colab_v1.py (The Auditor): A specialized script that prevents "data leakage." It ensures the AI is actually learning patterns and not just "cheating" by looking at the answers, which is a common requirement for professional financial models.
+
+The Data Source
+666.csv: This is your "Ground Truth" dataset. It contains the raw transaction history for the RWA token, including wallet hashes, timestamps, and USD values that fuel the entire pipeline.
